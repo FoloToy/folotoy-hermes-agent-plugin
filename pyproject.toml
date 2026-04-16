@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "folotoy-hermes-plugin"
+version = "0.1.0"
+description = "Empower your FoloToy with Hermes agent capabilities via MQTT."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Larry Wang" }]
+requires-python = ">=3.10"
+dependencies = [
+  "aiomqtt>=2.3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+folotoy-hermes-plugin = "folotoy_hermes_plugin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
